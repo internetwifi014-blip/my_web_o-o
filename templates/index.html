@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Hola Caleb 😊</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #000000, #555555);
+            color: #fff;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 60px;
+        }
+        .description {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 100px;
+            line-height: 1.8em;
+        }
+        .cards {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .card {
+            flex: 1 1 28%;
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.1);
+        }
+        .card img {
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border-radius: 15px;
+        }
+        .info {
+            display: none;
+            margin-top: 20px;
+            font-size: 1em;
+            line-height: 1.6em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hola, soy Caleb y este es mi primera web en Python 😊</h1>
+        <div class="description">
+            Este es mi primer proyecto web, me ayudarias si me das tu opinión de qué podría mejorar.  
+        </div>
+
+        <div class="cards">
+            <!-- Cosas que me gustan -->
+            <div class="card" onclick="toggleInfo('cosas')">
+                <h2>Cosas que me gustan hacer</h2>
+                <div class="info" id="cosas">
+                    <ol style="text-align:left;">
+                        <li>Ver películas</li>
+                        <li>Cocinar</li>
+                        <li>Jugar fútbol</li>
+                    </ol>
+                    Me gusta jatear sobre todo
+                </div>
+            </div>
+
+            <!-- Juegos -->
+            <div class="card" onclick="toggleInfo('juegos')">
+                <h2>Juegos que me gustan</h2>
+                <img src="{{ url_for('static', filename='images/wolfteam.png') }}" alt="Wolfteam">
+                <div class="info" id="juegos">
+                    Me gusta este juego porque puedo kchar cerranos.
+                </div>
+            </div>
+
+            <!-- Carrera -->
+            <div class="card" onclick="toggleInfo('carrera')">
+                <h2>Carrera que estoy estudiando</h2>
+                <div class="info" id="carrera">
+                    Estoy estudiando Ingeniería de Sistemas. Me gusta porque soy masoquista.  
+                    Espero que te haya gustado esta página ya que me aplane el culo tratando de no equivocarme en un punto, y si no te gustó, te puedes ir a la ctme.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleInfo(id) {
+            const el = document.getElementById(id);
+            el.style.display = (el.style.display === "block") ? "none" : "block";
+        }
+    </script>
+</body>
+</html>
